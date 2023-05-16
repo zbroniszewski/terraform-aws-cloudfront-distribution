@@ -1,0 +1,2 @@
+namespace = "qima"
+stage     = "eg"
