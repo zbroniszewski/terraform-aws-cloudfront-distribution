@@ -294,6 +294,7 @@ resource "aws_cloudfront_distribution" "default" {
   default_root_object = var.default_root_object
   price_class         = var.price_class
   http_version        = var.http_version
+  web_acl_id          = var.web_acl_id
 
   dynamic "logging_config" {
     for_each = local.use_logging ? [var.logging_config] : []

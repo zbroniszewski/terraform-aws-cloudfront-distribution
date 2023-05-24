@@ -350,3 +350,13 @@ variable "logging_config" {
   description = "Logging configuration for this distribution."
   default     = null
 }
+
+variable "web_acl_id" {
+  description = <<-DOC
+    Unique identifier of the AWS WAF web ACL to associate with this distribution.
+    For WAFv2, use the ACL ARN. For WAF Classic, use the ACL ID.
+  DOC
+  type        = string
+  default     = null
+  nullable    = true
+}
