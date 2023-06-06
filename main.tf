@@ -362,8 +362,9 @@ resource "aws_cloudfront_distribution" "default" {
     viewer_protocol_policy = var.default_behavior.viewer_protocol_policy
     compress               = var.default_behavior.compress
 
-    cache_policy_id          = var.default_behavior.cache_policy_id != null ? var.default_behavior.cache_policy_id : try(aws_cloudfront_cache_policy.default[0].id, null)
-    origin_request_policy_id = var.default_behavior.origin_request_policy_id != null ? var.default_behavior.origin_request_policy_id : try(aws_cloudfront_origin_request_policy.default[0].id, null)
+    cache_policy_id            = var.default_behavior.cache_policy_id != null ? var.default_behavior.cache_policy_id : try(aws_cloudfront_cache_policy.default[0].id, null)
+    origin_request_policy_id   = var.default_behavior.origin_request_policy_id != null ? var.default_behavior.origin_request_policy_id : try(aws_cloudfront_origin_request_policy.default[0].id, null)
+    response_headers_policy_id = var.default_behavior.response_headers_policy_id
 
     dynamic "function_association" {
       for_each = var.default_behavior.function_associations
@@ -391,14 +392,15 @@ resource "aws_cloudfront_distribution" "default" {
     for_each = var.behaviors
 
     content {
-      path_pattern             = ordered_cache_behavior.value.path
-      target_origin_id         = ordered_cache_behavior.value.origin_id
-      allowed_methods          = ordered_cache_behavior.value.allowed_methods
-      cached_methods           = ordered_cache_behavior.value.cached_methods
-      viewer_protocol_policy   = ordered_cache_behavior.value.viewer_protocol_policy
-      compress                 = ordered_cache_behavior.value.compress
-      cache_policy_id          = ordered_cache_behavior.value.cache_policy_id != null ? ordered_cache_behavior.value.cache_policy_id : try(aws_cloudfront_cache_policy.ordered[ordered_cache_behavior.key].id, null)
-      origin_request_policy_id = ordered_cache_behavior.value.origin_request_policy_id != null ? ordered_cache_behavior.value.origin_request_policy_id : try(aws_cloudfront_origin_request_policy.ordered[ordered_cache_behavior.key].id, null)
+      path_pattern               = ordered_cache_behavior.value.path
+      target_origin_id           = ordered_cache_behavior.value.origin_id
+      allowed_methods            = ordered_cache_behavior.value.allowed_methods
+      cached_methods             = ordered_cache_behavior.value.cached_methods
+      viewer_protocol_policy     = ordered_cache_behavior.value.viewer_protocol_policy
+      compress                   = ordered_cache_behavior.value.compress
+      cache_policy_id            = ordered_cache_behavior.value.cache_policy_id != null ? ordered_cache_behavior.value.cache_policy_id : try(aws_cloudfront_cache_policy.ordered[ordered_cache_behavior.key].id, null)
+      origin_request_policy_id   = ordered_cache_behavior.value.origin_request_policy_id != null ? ordered_cache_behavior.value.origin_request_policy_id : try(aws_cloudfront_origin_request_policy.ordered[ordered_cache_behavior.key].id, null)
+      response_headers_policy_id = ordered_cache_behavior.value.response_headers_policy_id
 
       dynamic "function_association" {
         for_each = ordered_cache_behavior.value.function_associations

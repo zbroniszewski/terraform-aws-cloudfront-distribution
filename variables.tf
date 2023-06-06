@@ -35,13 +35,14 @@ variable "default_root_object" {
 variable "default_behavior" {
   description = "Default cache behavior for the distribution."
   type = object({
-    origin_id                = string
-    allowed_methods          = optional(list(string), ["HEAD", "GET"])
-    cached_methods           = optional(list(string), ["HEAD", "GET"])
-    viewer_protocol_policy   = optional(string, "redirect-to-https")
-    compress                 = optional(bool, true)
-    cache_policy_id          = optional(string)
-    origin_request_policy_id = optional(string)
+    origin_id                  = string
+    allowed_methods            = optional(list(string), ["HEAD", "GET"])
+    cached_methods             = optional(list(string), ["HEAD", "GET"])
+    viewer_protocol_policy     = optional(string, "redirect-to-https")
+    compress                   = optional(bool, true)
+    cache_policy_id            = optional(string)
+    origin_request_policy_id   = optional(string)
+    response_headers_policy_id = optional(string)
     cache_policy = optional(object({
       default_ttl                   = optional(number, 10)
       min_ttl                       = optional(number, 0)
@@ -102,14 +103,15 @@ variable "default_behavior" {
 variable "behaviors" {
   description = "Map of CloudFront cache behaviors for the distribution."
   type = list(object({
-    path                     = string
-    origin_id                = string
-    allowed_methods          = optional(list(string), ["HEAD", "GET"])
-    cached_methods           = optional(list(string), ["HEAD", "GET"])
-    viewer_protocol_policy   = optional(string, "redirect-to-https")
-    compress                 = optional(bool, true)
-    cache_policy_id          = optional(string)
-    origin_request_policy_id = optional(string)
+    path                       = string
+    origin_id                  = string
+    allowed_methods            = optional(list(string), ["HEAD", "GET"])
+    cached_methods             = optional(list(string), ["HEAD", "GET"])
+    viewer_protocol_policy     = optional(string, "redirect-to-https")
+    compress                   = optional(bool, true)
+    cache_policy_id            = optional(string)
+    origin_request_policy_id   = optional(string)
+    response_headers_policy_id = optional(string)
     cache_policy = optional(object({
       default_ttl                   = optional(number, 10)
       min_ttl                       = optional(number, 0)
