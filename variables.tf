@@ -40,7 +40,7 @@ variable "default_behavior" {
     cached_methods             = optional(list(string), ["HEAD", "GET"])
     viewer_protocol_policy     = optional(string, "redirect-to-https")
     compress                   = optional(bool, true)
-    cache_policy_id            = optional(string)
+    cache_policy_id            = optional(string, null)
     origin_request_policy_id   = optional(string)
     response_headers_policy_id = optional(string)
     cache_policy = optional(object({
@@ -61,7 +61,7 @@ variable "default_behavior" {
         query_string_behavior = optional(string, "none")
         items                 = optional(list(string), [])
       }), {})
-    }), {})
+    }), null)
     origin_request_policy = optional(object({
       cookies_config = optional(object({
         cookie_behavior = optional(string, "none")
@@ -93,9 +93,12 @@ variable "default_behavior" {
     })), {})
   })
   validation {
-    condition     = try(var.default_behavior.cache_policy_id, null) != null || try(var.default_behavior.cache_policy, null) != null
-    error_message = <<-EOT
-      Either `cache_policy_id` or `cache_policy` must be set.
+    condition = anytrue([
+      var.default_behavior.cache_policy_id == null && var.default_behavior.cache_policy != null,
+      var.default_behavior.cache_policy_id != null && var.default_behavior.cache_policy == null
+    ])
+    error_message = <<EOT
+      One of `cache_policy_id` or `cache_policy` must be set, but not both.
     EOT
   }
 }
@@ -109,7 +112,7 @@ variable "behaviors" {
     cached_methods             = optional(list(string), ["HEAD", "GET"])
     viewer_protocol_policy     = optional(string, "redirect-to-https")
     compress                   = optional(bool, true)
-    cache_policy_id            = optional(string)
+    cache_policy_id            = optional(string, null)
     origin_request_policy_id   = optional(string)
     response_headers_policy_id = optional(string)
     cache_policy = optional(object({
@@ -130,7 +133,7 @@ variable "behaviors" {
         query_string_behavior = optional(string, "none")
         items                 = optional(list(string), [])
       }), {})
-    }), {})
+    }), null)
     origin_request_policy = optional(object({
       cookies_config = optional(object({
         cookie_behavior = optional(string, "none")
@@ -164,11 +167,13 @@ variable "behaviors" {
   default = []
   validation {
     condition = alltrue([
-      for behavior in var.behaviors : behavior.cache_policy_id == null || behavior.cache_policy == null
+      for behavior in var.behaviors : anytrue([
+        behavior.cache_policy_id == null && behavior.cache_policy != null,
+        behavior.cache_policy_id != null && behavior.cache_policy == null
+      ])
     ])
     error_message = <<EOT
-      Cannot specify both `cache_policy_id` and `cache_policy`.
-      Use one or the other.
+      One of `cache_policy_id` or `cache_policy` must be set, but not both.
     EOT
   }
   validation {
