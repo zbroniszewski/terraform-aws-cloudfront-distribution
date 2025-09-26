@@ -314,7 +314,7 @@ resource "aws_cloudfront_distribution" "default" {
 
   viewer_certificate {
     acm_certificate_arn            = local.use_default_cloudfront_certificate ? null : var.acm_certificate_arn
-    minimum_protocol_version       = local.use_default_cloudfront_certificate ? null : "TLSv1.2_2021"
+    minimum_protocol_version       = local.minimum_protocol_version
     ssl_support_method             = local.use_default_cloudfront_certificate ? null : "sni-only"
     cloudfront_default_certificate = local.use_default_cloudfront_certificate
   }

@@ -2,6 +2,7 @@ locals {
   enabled                            = module.this.enabled
   comment                            = var.comment != null ? var.comment : module.this.id
   use_default_cloudfront_certificate = var.acm_certificate_arn == null
+  minimum_protocol_version           = var.minimum_protocol_version != null ? var.minimum_protocol_version : "TLSv1.2_2021"
   use_logging                        = var.logging_config != null && var.logging_config.enabled
   cloudfront_function_associations = merge({
     for key, association in var.default_behavior.function_associations : "default-${key}" => association

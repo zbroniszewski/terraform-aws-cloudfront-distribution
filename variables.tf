@@ -199,6 +199,14 @@ variable "acm_certificate_arn" {
   default     = null
 }
 
+variable "minimum_protocol_version" {
+  description = <<-EOT
+    The minimum TLS protocol version that the CloudFront distribution supports.
+  EOT
+  type        = string
+  default     = null
+}
+
 # variable "cf_origin_req_env_vars" {
 #   type        = map(any)
 #   description = "Environment variables for CloudFront Origin request Lambda@Edge."
