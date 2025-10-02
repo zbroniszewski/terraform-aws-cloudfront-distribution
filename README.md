@@ -1,4 +1,4 @@
-# terraform-aws-cloudfront-distribution [![Latest Release](https://img.shields.io/github/v/release/QIMA-Marketing/terraform-aws-cloudfront-distribution.svg)](https://github.com/QIMA-Marketing/terraform-aws-cloudfront-distribution/releases/latest)
+# terraform-aws-cloudfront-distribution
 
 ## Requirements
 
